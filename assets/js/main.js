@@ -113,22 +113,73 @@
   }
 
   /*
-   * Signale en direct les règles non respectées (calculées par Grille.trouverViolations) :
+   * Délai avant d'afficher une violation de règle, en millisecondes.
+   * Une violation qui disparaît avant ce délai (séquence intermédiaire, par exemple
+   * soleil, soleil, puis lune) n'est jamais signalée.
+   */
+  var DELAI_SIGNALEMENT = 1000;
+
+  /*
+   * Temporise l'affichage des violations (la détection, elle, reste celle de grille.js).
+   * Chaque élément signalé (une case, une ligne, une colonne, un signe) a une clé ;
+   * « depuis » mémorise, pour chaque clé, l'instant où la violation est apparue.
+   *   - une violation nouvelle est mémorisée avec l'instant « maintenant » ;
+   *   - elle n'est visible qu'une fois DELAI_SIGNALEMENT écoulé ;
+   *   - une violation qui a disparu est oubliée : si elle revient, le délai repart de zéro.
+   * Renvoie { cases, lignes, colonnes, signes } (vrai = à afficher) et « attente » :
+   * millisecondes avant la prochaine violation à afficher (null s'il n'y en a pas en attente).
+   */
+  function temporiserViolations(violations, depuis, maintenant) {
+    var presentes = {};
+    var attente = null;
+
+    function visible(cle, presente) {
+      if (!presente) return false;
+      presentes[cle] = true;
+      if (!Object.prototype.hasOwnProperty.call(depuis, cle)) depuis[cle] = maintenant;
+      var reste = DELAI_SIGNALEMENT - (maintenant - depuis[cle]);
+      if (reste <= 0) return true;
+      if (attente === null || reste < attente) attente = reste;
+      return false;
+    }
+
+    var visibles = { cases: [], lignes: [], colonnes: [], signes: [], attente: null };
+    var taille = violations.cases.length;
+    for (var l = 0; l < taille; l++) {
+      var ligne = [];
+      for (var c = 0; c < taille; c++) ligne.push(visible("case:" + l + ":" + c, violations.cases[l][c]));
+      visibles.cases.push(ligne);
+      visibles.lignes.push(visible("ligne:" + l, violations.lignes[l]));
+      visibles.colonnes.push(visible("colonne:" + l, violations.colonnes[l]));
+    }
+    for (var s = 0; s < violations.signes.length; s++) {
+      visibles.signes.push(visible("signe:" + s, violations.signes[s]));
+    }
+
+    /* Violations disparues : oubliées, leur signalement s'efface aussitôt. */
+    for (var cle in depuis) {
+      if (Object.prototype.hasOwnProperty.call(depuis, cle) && !presentes[cle]) delete depuis[cle];
+    }
+
+    visibles.attente = attente;
+    return visibles;
+  }
+
+  /*
+   * Affiche les règles non respectées dont le délai est écoulé (« visibles », voir temporiserViolations) :
    *   - case--erreur : case en rouge (trois symboles identiques côte à côte, ou signe non respecté) ;
    *   - case--exces  : case d'une ligne ou d'une colonne qui a plus de 3 soleils ou de 3 lunes (surlignage) ;
    *   - signe--erreur : signe « = » ou « × » non respecté, en rouge.
    * Tous les signalements sont recalculés à chaque fois : une erreur corrigée disparaît.
-   * Met aussi à jour les libellés accessibles des cases. Renvoie les violations trouvées.
+   * Met aussi à jour les libellés accessibles des cases.
    */
-  function afficherViolations(conteneur, partie, etat, textesSignes) {
-    var violations = Grille.trouverViolations(partie, etat);
-
+  function afficherViolations(conteneur, partie, etat, textesSignes, visibles) {
     for (var l = 0; l < partie.taille; l++) {
       for (var c = 0; c < partie.taille; c++) {
         var caseEl = trouverCase(conteneur, l, c);
         if (!caseEl) continue;
-        var enErreur = violations.cases[l][c];
-        var enExces = violations.lignes[l] || violations.colonnes[c];
+        var enErreur = visibles.cases[l][c];
+        var enExces = visibles.lignes[l] || visibles.colonnes[c];
         caseEl.classList.toggle("case--erreur", enErreur);
         caseEl.classList.toggle("case--exces", enExces);
         elementLibelle(caseEl).setAttribute(
@@ -141,18 +192,47 @@
     var signesEl = conteneur.querySelectorAll(".signe");
     for (var s = 0; s < signesEl.length; s++) {
       var index = Number(signesEl[s].dataset.index);
-      signesEl[s].classList.toggle("signe--erreur", violations.signes[index] === true);
+      signesEl[s].classList.toggle("signe--erreur", visibles.signes[index] === true);
     }
-
-    return violations;
   }
 
-  /* Phrase qui résume les règles non respectées, pour la zone aria-live. */
-  function texteViolations(violations) {
+  function contientVrai(tableau) {
+    for (var i = 0; i < tableau.length; i++) if (tableau[i]) return true;
+    return false;
+  }
+
+  /*
+   * Phrase qui résume les règles non respectées affichées, pour la zone aria-live.
+   * Une case en rouge relève d'un trio de symboles identiques si elle ne touche
+   * aucun signe non respecté.
+   */
+  function texteViolations(partie, violations, visibles) {
+    var casesSignes = {};
+    var signes = partie.signes || [];
+    for (var s = 0; s < signes.length; s++) {
+      if (!violations.signes[s]) continue;
+      var signe = signes[s];
+      var l2 = signe.direction === Grille.BAS ? signe.ligne + 1 : signe.ligne;
+      var c2 = signe.direction === Grille.DROITE ? signe.colonne + 1 : signe.colonne;
+      casesSignes[signe.ligne + ":" + signe.colonne] = true;
+      casesSignes[l2 + ":" + c2] = true;
+    }
+    var triplet = false;
+    for (var l = 0; l < visibles.cases.length && !triplet; l++) {
+      for (var c = 0; c < visibles.cases[l].length; c++) {
+        if (visibles.cases[l][c] && !casesSignes[l + ":" + c]) {
+          triplet = true;
+          break;
+        }
+      }
+    }
+
     var morceaux = [];
-    if (violations.nbTriplets > 0) morceaux.push("trois symboles identiques côte à côte");
-    if (violations.nbExces > 0) morceaux.push("plus de trois soleils ou de trois lunes dans une ligne ou une colonne");
-    if (violations.nbSignes > 0) morceaux.push("signe égal ou opposé non respecté");
+    if (triplet && violations.nbTriplets > 0) morceaux.push("trois symboles identiques côte à côte");
+    if (contientVrai(visibles.lignes) || contientVrai(visibles.colonnes)) {
+      morceaux.push("plus de trois soleils ou de trois lunes dans une ligne ou une colonne");
+    }
+    if (contientVrai(visibles.signes)) morceaux.push("signe égal ou opposé non respecté");
     if (morceaux.length === 0) return "";
     return "Règle non respectée : " + morceaux.join(" ; ") + ".";
   }
@@ -206,14 +286,63 @@
       afficherSigne(conteneur, signes[s], s, textesSignes);
     }
 
-    /* Signalements et libellés accessibles, une fois les signes connus. */
-    afficherViolations(conteneur, partie, etat, textesSignes);
-
     /* Historique des coups, pour « Undo ». */
     var historique = Grille.creerHistorique();
 
-    /* Vrai si des règles étaient non respectées avant la dernière saisie. */
+    /* Vrai si des règles non respectées étaient affichées avant la dernière saisie. */
     var avaitErreurs = false;
+
+    /* Vrai une fois la grille résolue : plus aucune saisie n'est possible. */
+    var termine = false;
+
+    /* Temporisation des signalements : instant d'apparition de chaque violation, minuterie en cours. */
+    var depuisViolations = {};
+    var minuterieSignalements = null;
+
+    /* Dernière marque d'indice posée (voir appliquerMarqueIndice), null s'il n'y en a pas. */
+    var marqueIndice = null;
+
+    function arreterMinuterieSignalements() {
+      if (minuterieSignalements !== null) {
+        clearTimeout(minuterieSignalements);
+        minuterieSignalements = null;
+      }
+    }
+
+    /*
+     * Recalcule les violations, affiche celles qui persistent depuis au moins
+     * DELAI_SIGNALEMENT et programme l'affichage des autres. Renvoie la phrase
+     * qui résume les violations affichées ("" s'il n'y en a aucune).
+     */
+    function rafraichirSignalements() {
+      arreterMinuterieSignalements();
+      var violations = Grille.trouverViolations(partie, etat);
+      var visibles = temporiserViolations(violations, depuisViolations, Date.now());
+      afficherViolations(conteneur, partie, etat, textesSignes, visibles);
+      if (marqueIndice) ajouterLibelleIndice(marqueIndice);
+      if (visibles.attente !== null && !termine) {
+        minuterieSignalements = setTimeout(surFinDelaiSignalement, visibles.attente);
+      }
+      return texteViolations(partie, violations, visibles);
+    }
+
+    /* Le délai d'une violation est écoulé : elle s'affiche et elle est annoncée. */
+    function surFinDelaiSignalement() {
+      minuterieSignalements = null;
+      if (termine) return;
+      var avant = texteAffiche;
+      var erreurs = rafraichirSignalements();
+      texteAffiche = erreurs;
+      if (erreurs && erreurs !== avant) annoncer(zoneAnnonce, erreurs);
+      avaitErreurs = erreurs !== "";
+    }
+
+    /* Phrase des violations actuellement affichées (pour n'annoncer que les nouveautés). */
+    var texteAffiche = "";
+
+    /* Signalements et libellés accessibles, une fois les signes connus. */
+    texteAffiche = rafraichirSignalements();
+    avaitErreurs = texteAffiche !== "";
 
     /* Redessine le symbole d'une case à remplir. */
     function rafraichirCase(l, c) {
@@ -232,6 +361,7 @@
       for (var i = 0; i < marquees.length; i++) {
         marquees[i].classList.remove("case--indice-erreur", "case--indice");
       }
+      marqueIndice = null;
       afficherMessageIndice("");
     }
 
@@ -240,6 +370,14 @@
       var caseEl = trouverCase(conteneur, marque.ligne, marque.colonne);
       if (!caseEl) return;
       caseEl.classList.add(marque.type === "erreur" ? "case--indice-erreur" : "case--indice");
+      marqueIndice = marque;
+      ajouterLibelleIndice(marque);
+    }
+
+    /* Complète le libellé accessible de la case marquée par l'indice. */
+    function ajouterLibelleIndice(marque) {
+      var caseEl = trouverCase(conteneur, marque.ligne, marque.colonne);
+      if (!caseEl) return;
       var cible = elementLibelle(caseEl);
       var precision = marque.type === "erreur" ? ", signalée erronée par l'indice" : ", remplie par l'indice";
       cible.setAttribute("aria-label", cible.getAttribute("aria-label") + precision);
@@ -254,8 +392,8 @@
     /* Recalcule les signalements et annonce le message, complété par l'état des règles. */
     function terminerChangement(message) {
       effacerMarqueIndice();
-      var violations = afficherViolations(conteneur, partie, etat, textesSignes);
-      var erreurs = texteViolations(violations);
+      var erreurs = rafraichirSignalements();
+      texteAffiche = erreurs;
       if (erreurs) {
         message += " " + erreurs;
       } else if (avaitErreurs) {
@@ -266,12 +404,10 @@
       verifierVictoire();
     }
 
-    /* Vrai une fois la grille résolue : plus aucune saisie n'est possible. */
-    var termine = false;
-
     function verifierVictoire() {
       if (termine || !Grille.estResolue(partie, etat)) return;
       termine = true;
+      arreterMinuterieSignalements();
       var boutons = conteneur.querySelectorAll(".case__bouton");
       for (var i = 0; i < boutons.length; i++) boutons[i].disabled = true;
       if (evenements.surVictoire) evenements.surVictoire();
@@ -299,6 +435,7 @@
       /* Détache la saisie de cette grille (avant d'en afficher une nouvelle dans le même conteneur). */
       arreter: function () {
         conteneur.removeEventListener("click", surClic);
+        arreterMinuterieSignalements();
       },
       /* « Undo » : annule le dernier coup joué. */
       annuler: function () {

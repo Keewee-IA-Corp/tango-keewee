@@ -42,12 +42,12 @@ Sous la grille :
 Chaque grille a **une seule solution**, que l'on peut trouver **par la logique, sans jamais deviner**.
 Elle contient toujours au moins une case de départ et au moins un signe « = » ou « × ».
 
-Les règles non respectées sont signalées en direct, à chaque saisie :
+Les règles non respectées sont signalées en direct, **une seconde après leur apparition** (le temps de compléter une séquence, par exemple soleil, soleil, puis lune, sans être signalé à tort) :
 - **trois symboles identiques côte à côte** (ligne ou colonne) : les trois cases s'affichent en rouge ;
 - **plus de trois soleils ou plus de trois lunes** dans une ligne ou une colonne (même incomplète) : toute la ligne ou colonne est surlignée (fond rosé, bordure rouge en pointillés) ;
 - **signe « = » ou « × » non respecté** (les deux cases étant remplies) : le signe passe en rouge et les deux cases aussi.
 
-Dès que l'erreur est corrigée, le signalement disparaît. Les lecteurs d'écran annoncent aussi les règles non respectées après chaque saisie.
+Une erreur corrigée avant la fin de cette seconde n'est jamais signalée ; si elle réapparaît, le délai repart de zéro. Une erreur déjà signalée disparaît immédiatement dès qu'elle est corrigée. Les lecteurs d'écran annoncent aussi les règles non respectées, au moment où elles s'affichent.
 
 ### Chronomètre et victoire
 

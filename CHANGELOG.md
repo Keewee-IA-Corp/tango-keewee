@@ -1,5 +1,11 @@
 # Changelog
 
+## TKA-20261127-104636 — Temporiser l'affichage de toutes les violations de règle
+
+- `assets/js/main.js` (affichage seul, la détection de `Grille.trouverViolations` est inchangée) : constante `DELAI_SIGNALEMENT` (1 000 ms) et fonction `temporiserViolations`, qui mémorise l'instant d'apparition de chaque élément en violation (case, ligne, colonne, signe) et ne rend visible que ceux présents depuis au moins une seconde. Une violation qui disparaît est oubliée aussitôt : son signalement s'efface sans délai et, si elle revient, le délai repart de zéro.
+- `assets/js/main.js` : `rafraichirSignalements` recalcule les violations à chaque changement et programme une minuterie pour la prochaine violation en attente ; à l'échéance, elle s'affiche (rendu existant : cases en rouge, lignes ou colonnes surlignées, signes en rouge) et est annoncée dans la zone `aria-live`. La minuterie est arrêtée à la victoire et au lancement d'une nouvelle grille. Le libellé accessible de la case marquée par l'indice est conservé lors de ces rafraîchissements.
+- Mise à jour du `README.md`.
+
 ## TKA-20261126-230511-10 — Générer une grille aléatoire à la demande
 
 - `assets/js/grille.js` (logique seule) : `Grille.creerPartieAleatoire(graine, partieAEviter)` fabrique une grille à partir d'une graine entière, avec la même méthode que la grille du jour (`genererPartie` : solution unique et résoluble sans deviner, contrôlée par `verifierPartie`), différente de la grille affichée. La partie n'a pas de `cle` (aucune date) et porte `aleatoire: true`.
