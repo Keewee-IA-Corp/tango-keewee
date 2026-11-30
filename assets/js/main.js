@@ -648,5 +648,42 @@
         signalerNouvelleGrille("Nouvelle grille aléatoire affichée.");
       });
     }
+
+    /* ---------- Boutons de l'en-tête (« Reset » est branché plus haut) ---------- */
+
+    /* Flèche de retour : page précédente du navigateur, s'il y en a une. */
+    var boutonRetour = document.getElementById("bouton-retour");
+    if (boutonRetour) {
+      boutonRetour.addEventListener("click", function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          annoncer(zoneAnnonce, "Il n'y a pas de page précédente.");
+        }
+      });
+    }
+
+    /* « ? » : déplie le panneau « How to play » et y amène le joueur. */
+    var boutonAide = document.getElementById("bouton-aide");
+    var regles = document.getElementById("regles");
+    if (boutonAide && regles) {
+      boutonAide.addEventListener("click", function () {
+        regles.open = true;
+        var titreRegles = regles.querySelector("summary");
+        if (titreRegles) titreRegles.focus();
+        regles.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    /* « Settings » : simple emplacement pour l'instant (écran des réglages hors périmètre). */
+    var boutonReglages = document.getElementById("bouton-reglages");
+    var messageReglages = document.getElementById("message-reglages");
+    if (boutonReglages) {
+      boutonReglages.addEventListener("click", function () {
+        var afficher = !messageReglages || messageReglages.hidden;
+        if (messageReglages) messageReglages.hidden = !afficher;
+        if (afficher) annoncer(zoneAnnonce, "Les réglages arrivent bientôt.");
+      });
+    }
   });
 })();

@@ -43,6 +43,12 @@
 
   /* Typographie */
   --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* En-tête (valeurs compactes sur mobile, agrandies sur grand écran) */
+  --taille-titre: 1.25rem;
+  --taille-texte-entete: 0.8125rem;
+  --taille-bouton-entete: 2.25rem;
+  --rayon-pilule: 999px;            /* bouton aux bouts entièrement arrondis */
 }
 
 *,
@@ -82,20 +88,114 @@ body {
 
 /* ---------- En-tête et pied ---------- */
 
+/*
+ * Barre d'en-tête : [← Tango] [chronomètre] [Reset ? Settings].
+ * Sur mobile, les trois blocs se partagent la largeur (flex, sans retour à la ligne) ;
+ * sur grand écran, une grille 1fr / auto / 1fr centre exactement le chronomètre.
+ */
 .entete {
-  padding: var(--espace-l) var(--espace-m) var(--espace-s);
-  text-align: center;
+  padding: var(--espace-s);
+  background: var(--couleur-carte);
+  box-shadow: var(--ombre-carte);
+}
+
+.entete__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-xs);
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.entete__gauche,
+.entete__droite {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  min-width: 0;
+}
+
+.entete__droite {
+  justify-content: flex-end;
 }
 
 .entete__titre {
   margin: 0;
-  font-size: 2rem;
+  font-size: var(--taille-titre);
   line-height: 1.2;
+  white-space: nowrap;
 }
 
-.entete__sous-titre {
-  margin: var(--espace-xs) 0 0;
+.entete__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--taille-bouton-entete);
+  min-height: var(--taille-bouton-entete);
+  padding: 0 var(--espace-xs);
+  background: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure-case);
+  border-radius: var(--rayon-case);
+  color: var(--couleur-texte);
+  font: inherit;
+  font-size: var(--taille-texte-entete);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Flèche de retour et « ? » : boutons carrés. */
+.entete__bouton--icone {
+  width: var(--taille-bouton-entete);
+  padding: 0;
+}
+
+/* La flèche de retour n'a pas de cadre, comme une icône de navigation. */
+.entete__bouton--sans-cadre {
+  border-color: transparent;
+}
+
+.entete__bouton:hover {
+  background: var(--couleur-case-survol);
+}
+
+.entete__bouton:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 1px;
+}
+
+.entete__bouton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.entete__bouton:disabled:hover {
+  background: var(--couleur-carte);
+}
+
+.entete__icone {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Message du bouton « Settings » (placeholder). */
+.entete__message {
+  max-width: 60rem;
+  margin: var(--espace-s) auto 0;
+  text-align: center;
   color: var(--couleur-texte-doux);
+  font-size: 0.875rem;
+}
+
+.entete__message[hidden] {
+  display: none;
 }
 
 .pied {
@@ -139,19 +239,22 @@ body {
 
 /* ---------- Chronomètre ---------- */
 
+/* Dans l'en-tête, entre le titre et les boutons. */
 .chrono {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--espace-xs);
-  margin: 0 0 var(--espace-m);
-  font-size: 1.125rem;
+  gap: 0.125rem;
+  margin: 0;
+  font-size: 1rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .chrono__icone {
-  width: 1.25rem;
-  height: 1.25rem;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -373,6 +476,11 @@ body {
   background: var(--couleur-carte);
 }
 
+/* Boutons arrondis sous la grille (« Undo » et « Hint »). */
+.commande--arrondie {
+  border-radius: var(--rayon-pilule);
+}
+
 /* Bouton seul sur sa ligne (« Nouvelle grille aléatoire »). */
 .commande--large {
   max-width: none;
@@ -551,7 +659,39 @@ body {
     padding: var(--espace-l);
   }
 
-  .entete__titre {
-    font-size: 2.5rem;
+  :root {
+    --taille-titre: 1.75rem;
+    --taille-texte-entete: 0.9375rem;
+    --taille-bouton-entete: 2.75rem;
+  }
+
+  .entete {
+    padding: var(--espace-s) var(--espace-m);
+  }
+
+  /* Chronomètre exactement au centre de la barre. */
+  .entete__barre {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--espace-m);
+  }
+
+  .entete__gauche,
+  .entete__droite {
+    gap: var(--espace-s);
+  }
+
+  .entete__bouton {
+    padding: 0 var(--espace-s);
+  }
+
+  .chrono {
+    gap: var(--espace-xs);
+    font-size: 1.125rem;
+  }
+
+  .chrono__icone {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 }

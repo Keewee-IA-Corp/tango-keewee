@@ -1,5 +1,12 @@
 # Changelog
 
+## TKA-20261126-230511-12 — Afficher l'en-tête et les boutons de commande
+
+- `index.html` : nouvel en-tête sur une ligne — flèche de retour et titre « Tango » à gauche, chronomètre au centre (déplacé depuis la carte, même `id="chrono"`), boutons « Reset » (déplacé depuis le dessous de la grille, même `id`), « ? » et « Settings » à droite ; sous-titre retiré. Sous la grille ne restent que « Undo » et « Hint », côte à côte. Le panneau des règles reçoit `id="regles"`.
+- `assets/js/main.js` : flèche de retour (`history.back()`, ou annonce s'il n'y a pas de page précédente) ; « ? » déplie « How to play », y place le focus et fait défiler jusqu'à lui ; « Settings » affiche ou masque un message provisoire « Les réglages arrivent bientôt. » (annoncé dans la zone `aria-live`). « Reset », « Undo » et « Hint » gardent leur comportement (désactivés une fois la grille résolue).
+- `assets/css/style.css` : barre d'en-tête (`.entete__barre`, `.entete__gauche`, `.entete__droite`, `.entete__bouton`), compacte sur mobile pour tenir sans défilement horizontal à 360 px, et en grille 1fr / auto / 1fr à partir de 40rem pour centrer exactement le chronomètre ; variables `--taille-titre`, `--taille-texte-entete`, `--taille-bouton-entete`, `--rayon-pilule` ; modificateur `.commande--arrondie` pour « Undo » et « Hint ».
+- Mise à jour du `README.md`.
+
 ## TKA-20261127-104636 — Temporiser l'affichage de toutes les violations de règle
 
 - `assets/js/main.js` (affichage seul, la détection de `Grille.trouverViolations` est inchangée) : constante `DELAI_SIGNALEMENT` (1 000 ms) et fonction `temporiserViolations`, qui mémorise l'instant d'apparition de chaque élément en violation (case, ligne, colonne, signe) et ne rend visible que ceux présents depuis au moins une seconde. Une violation qui disparaît est oubliée aussitôt : son signalement s'efface sans délai et, si elle revient, le délai repart de zéro.

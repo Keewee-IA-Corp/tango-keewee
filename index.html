@@ -8,16 +8,17 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <!-- En-tête : retour et titre à gauche, chronomètre au centre, Reset / ? / Settings à droite. -->
   <header class="entete">
-    <h1 class="entete__titre">Tango</h1>
-    <p class="entete__sous-titre">Soleils et lunes – la grille du jour</p>
-  </header>
-
-  <main class="contenu">
-    <section class="carte" aria-labelledby="titre-grille">
-      <h2 id="titre-grille" class="visuellement-cache">Grille du jour</h2>
-      <!-- Date remplie par assets/js/main.js : la même grille pour tout le monde ce jour-là. -->
-      <p class="date-grille"><time id="date-grille">Grille du jour</time></p>
+    <div class="entete__barre">
+      <div class="entete__gauche">
+        <button type="button" id="bouton-retour" class="entete__bouton entete__bouton--icone entete__bouton--sans-cadre" aria-label="Retour">
+          <svg class="entete__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15 5l-7 7 7 7"></path>
+          </svg>
+        </button>
+        <h1 class="entete__titre">Tango</h1>
+      </div>
       <!-- Chronomètre : démarre au premier soleil ou à la première lune posés, s'arrête quand la grille est résolue. -->
       <p class="chrono">
         <svg class="chrono__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -27,6 +28,21 @@
         <span class="visuellement-cache">Temps écoulé :</span>
         <span id="chrono" class="chrono__temps" role="timer">0:00</span>
       </p>
+      <div class="entete__droite">
+        <button type="button" id="bouton-reinitialiser" class="entete__bouton">Reset</button>
+        <button type="button" id="bouton-aide" class="entete__bouton entete__bouton--icone" aria-label="Aide : comment jouer" aria-controls="regles">?</button>
+        <button type="button" id="bouton-reglages" class="entete__bouton">Settings</button>
+      </div>
+    </div>
+    <!-- Message du bouton « Settings » (écran des réglages pas encore disponible), affiché par assets/js/main.js. -->
+    <p id="message-reglages" class="entete__message" hidden>Les réglages arrivent bientôt.</p>
+  </header>
+
+  <main class="contenu">
+    <section class="carte" aria-labelledby="titre-grille">
+      <h2 id="titre-grille" class="visuellement-cache">Grille du jour</h2>
+      <!-- Date remplie par assets/js/main.js : la même grille pour tout le monde ce jour-là. -->
+      <p class="date-grille"><time id="date-grille">Grille du jour</time></p>
       <div id="grille" class="grille" role="grid" aria-label="Grille de 6 lignes sur 6 colonnes">
         <!-- Les 36 cases sont créées par assets/js/main.js -->
       </div>
@@ -36,10 +52,10 @@
         <p class="victoire__texte">Grille résolue en <strong id="temps-final" class="victoire__temps">0:00</strong>.</p>
         <button type="button" id="bouton-rejouer" class="commande commande--principale">Rejouer</button>
       </div>
+      <!-- Boutons arrondis sous la grille (« Reset » est dans l'en-tête). -->
       <div class="commandes">
-        <button type="button" id="bouton-annuler" class="commande">Undo</button>
-        <button type="button" id="bouton-reinitialiser" class="commande">Reset</button>
-        <button type="button" id="bouton-indice" class="commande">Hint</button>
+        <button type="button" id="bouton-annuler" class="commande commande--arrondie">Undo</button>
+        <button type="button" id="bouton-indice" class="commande commande--arrondie">Hint</button>
       </div>
       <!-- Toujours actif, même grille résolue : génère une grille aléatoire et remet le chronomètre à zéro. -->
       <div class="commandes">
@@ -47,11 +63,11 @@
       </div>
       <!-- Résultat du bouton « Hint », affiché par assets/js/main.js (annoncé aussi dans la zone aria-live ci-dessous). -->
       <p id="message-indice" class="message-indice" hidden></p>
-      <p class="consigne">Touchez une case vide : soleil, puis lune, puis de nouveau vide. Les règles non respectées s'affichent en rouge. « Undo » annule le dernier coup, « Reset » vide la grille, « Hint » signale une case erronée ou remplit une case qui se déduit. Le chronomètre démarre à votre premier coup. « Nouvelle grille aléatoire » lance une autre grille quand vous voulez.</p>
+      <p class="consigne">Touchez une case vide : soleil, puis lune, puis de nouveau vide. Les règles non respectées s'affichent en rouge. « Undo » annule le dernier coup, « Reset » (en haut) vide la grille, « Hint » signale une case erronée ou remplit une case qui se déduit. Le chronomètre démarre à votre premier coup. « Nouvelle grille aléatoire » lance une autre grille quand vous voulez.</p>
       <p id="annonce-grille" class="visuellement-cache" aria-live="polite"></p>
 
       <!-- Panneau des règles : <details> se déplie et se replie au clic, au toucher ou au clavier (Entrée/Espace), sans JavaScript. -->
-      <details class="regles">
+      <details id="regles" class="regles">
         <summary class="regles__titre">How to play</summary>
         <div class="regles__contenu">
           <p>Remplissez chaque case avec un soleil ou une lune en respectant ces règles :</p>

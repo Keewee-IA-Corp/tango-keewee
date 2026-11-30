@@ -30,7 +30,9 @@ Pour remplir la grille, cliquez (ou touchez sur mobile) une case blanche : elle 
 Au clavier, Tab pour aller d'une case à l'autre, Entrée ou Espace pour changer son contenu.
 Les cases de départ ne peuvent pas être modifiées.
 
-Sous la grille :
+En haut de l'écran, l'**en-tête** regroupe : la flèche de retour (page précédente du navigateur) et le titre « Tango » à gauche, le chronomètre au centre, puis **« Reset »**, **« ? »** (déplie le panneau « How to play ») et **« Settings »** (réglages pas encore disponibles : un message l'indique) à droite. Tout tient sur une ligne dès 360 px de large.
+
+Sous la grille, deux boutons arrondis « Undo » et « Hint » ; « Reset » est dans l'en-tête :
 - **« Undo »** annule le dernier coup (la case retrouve son contenu précédent) ; cliquez plusieurs fois pour annuler les coups un par un, du plus récent au plus ancien ;
 - **« Reset »** vide toutes les cases que vous avez remplies : seules les cases de départ restent. L'historique des coups est alors effacé (un « Reset » ne peut pas être annulé).
 - **« Hint »** vous aide sans dévoiler toute la solution :
@@ -51,14 +53,14 @@ Une erreur corrigée avant la fin de cette seconde n'est jamais signalée ; si e
 
 ### Chronomètre et victoire
 
-- Le **chronomètre** (icône horloge, sous la date, au format m:ss) démarre dès que vous posez votre premier soleil ou votre première lune, et non à l'ouverture de la page. « Undo » et « Reset » ne l'arrêtent pas.
+- Le **chronomètre** (icône horloge, au centre de l'en-tête, au format m:ss) démarre dès que vous posez votre premier soleil ou votre première lune, et non à l'ouverture de la page. « Undo » et « Reset » ne l'arrêtent pas.
 - Quand la dernière case est remplie et que toutes les règles sont respectées, le chronomètre s'arrête, la grille se verrouille et un message de **félicitations** affiche votre temps.
 - Le bouton **« Rejouer »** lance une nouvelle grille (« grille bonus » n°1, n°2… du jour, elles aussi identiques pour tout le monde) et remet le chronomètre à 0:00 ; il repart à votre premier coup.
 - Les temps ne sont pas enregistrés : il n'y a ni classement ni meilleur temps.
 
 ### Grille aléatoire
 
-- Le bouton **« Nouvelle grille aléatoire »**, sous « Undo », « Reset » et « Hint », est utilisable à tout moment, même une fois la grille résolue. Il affiche une grille tirée au hasard (« Grille aléatoire n°1, n°2… »), différente de la précédente, qui a elle aussi **une seule solution** trouvable par la logique.
+- Le bouton **« Nouvelle grille aléatoire »**, sous « Undo » et « Hint », est utilisable à tout moment, même une fois la grille résolue. Il affiche une grille tirée au hasard (« Grille aléatoire n°1, n°2… »), différente de la précédente, qui a elle aussi **une seule solution** trouvable par la logique.
 - Le chronomètre revient à 0:00 (il repart à votre premier coup), l'historique des coups, les signalements et le message d'indice sont effacés.
 - Une grille aléatoire n'est pas la même pour tout le monde ; actualiser la page ramène la grille du jour.
 
