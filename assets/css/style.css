@@ -40,6 +40,9 @@
   --largeur-grille-max: 26rem;
   --ecart-cases: 0.25rem;
   --taille-signe: 1rem;             /* pastille des signes = et × */
+  /* Grille la plus petite autorisée : 6 cases de 2.625rem (42 px, soit une zone tactile
+     d'au moins 40 × 40 px une fois la bordure retirée) + 5 écarts. */
+  --largeur-grille-min: calc(6 * 2.625rem + 5 * var(--ecart-cases));
 
   /* Typographie */
   --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -306,6 +309,7 @@ body {
   flex-direction: column;
   gap: var(--ecart-cases);
   width: 100%;
+  min-width: var(--largeur-grille-min); /* cases d'au moins 40 × 40 px au doigt */
   max-width: var(--largeur-grille-max);
   margin: 0 auto;
 }
@@ -693,5 +697,64 @@ body {
   .chrono__icone {
     width: 1.25rem;
     height: 1.25rem;
+  }
+}
+
+/* ---------- Téléphone en mode paysage ---------- */
+
+/*
+ * Écran large mais peu haut (téléphone tourné) : la grille passe à gauche et le
+ * panneau (boutons, messages, règles) à droite. La largeur de la grille suit la
+ * hauteur de l'écran pour qu'elle reste entièrement visible ; ses cases gardent
+ * un rapport 1:1, donc la grille reste carrée. Elle ne descend jamais sous
+ * --largeur-grille-min (cases tactiles d'au moins 40 × 40 px).
+ */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .entete {
+    padding-top: var(--espace-xs);
+    padding-bottom: var(--espace-xs);
+  }
+
+  .contenu {
+    padding: var(--espace-s);
+  }
+
+  .carte {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--espace-m);
+    align-items: start;
+    max-width: 60rem;
+    padding: var(--espace-s);
+  }
+
+  .date-grille {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .grille {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    /* 6rem : hauteur de l'en-tête et des marges autour de la carte. */
+    width: min(var(--largeur-grille-max), max(var(--largeur-grille-min), 100vh - 6rem));
+    width: min(var(--largeur-grille-max), max(var(--largeur-grille-min), 100dvh - 6rem));
+    min-width: 0;
+    margin: 0;
+  }
+
+  .carte__panneau {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+
+  .carte__panneau > :first-child {
+    margin-top: 0;
+  }
+
+  .consigne {
+    margin-top: var(--espace-s);
   }
 }

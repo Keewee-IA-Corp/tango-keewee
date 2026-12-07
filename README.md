@@ -51,6 +51,12 @@ Les règles non respectées sont signalées en direct, **une seconde après leur
 
 Une erreur corrigée avant la fin de cette seconde n'est jamais signalée ; si elle réapparaît, le délai repart de zéro. Une erreur déjà signalée disparaît immédiatement dès qu'elle est corrigée. Les lecteurs d'écran annoncent aussi les règles non respectées, au moment où elles s'affichent.
 
+### Jouer sur téléphone
+
+- Dès 360 px de large, la grille, les boutons et le panneau « How to play » tiennent dans la largeur de l'écran, sans défilement horizontal.
+- Chaque case offre une zone à toucher d'au moins 40 × 40 px.
+- Téléphone tourné en **mode paysage** : la grille, toujours carrée, se place à gauche et s'ajuste à la hauteur de l'écran ; les boutons, les messages et les règles passent à sa droite.
+
 ### Chronomètre et victoire
 
 - Le **chronomètre** (icône horloge, au centre de l'en-tête, au format m:ss) démarre dès que vous posez votre premier soleil ou votre première lune, et non à l'ouverture de la page. « Undo » et « Reset » ne l'arrêtent pas.

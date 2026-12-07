@@ -1,5 +1,12 @@
 # Changelog
 
+## TKA-20261126-230511-13 — Adapter le jeu au mobile
+
+- `index.html` : les éléments sous la grille (félicitations, boutons, messages, consigne, panneau « How to play ») sont regroupés dans un bloc `.carte__panneau`, sans changement d'`id` ni de comportement.
+- `assets/css/style.css` : variable `--largeur-grille-min` (6 cases de 42 px + écarts) appliquée en `min-width` à la grille, pour que chaque case offre une zone tactile d'au moins 40 × 40 px ; à 360 px de large, la grille mesure 312 px (cases d'environ 49 px) et rien ne dépasse horizontalement.
+- `assets/css/style.css` : disposition « téléphone en paysage » (`orientation: landscape` et hauteur ≤ 30rem) : grille à gauche, date et panneau à droite, marges réduites ; la largeur de la grille suit la hauteur de l'écran (`100dvh - 6rem`, bornée entre `--largeur-grille-min` et `--largeur-grille-max`) pour qu'elle reste entièrement visible, et ses cases gardent un rapport 1:1 (grille carrée).
+- Mise à jour du `README.md`.
+
 ## TKA-20261126-230511-12 — Afficher l'en-tête et les boutons de commande
 
 - `index.html` : nouvel en-tête sur une ligne — flèche de retour et titre « Tango » à gauche, chronomètre au centre (déplacé depuis la carte, même `id="chrono"`), boutons « Reset » (déplacé depuis le dessous de la grille, même `id`), « ? » et « Settings » à droite ; sous-titre retiré. Sous la grille ne restent que « Undo » et « Hint », côte à côte. Le panneau des règles reçoit `id="regles"`.
