@@ -7,12 +7,64 @@
 
   var SVG_NS = "http://www.w3.org/2000/svg";
 
-  /* Dessine un soleil (disque) ou une lune (croissant) en SVG. */
+  /*
+   * Habillage de Noël : les jours pairs de décembre (date locale de l'appareil),
+   * le soleil devient un cadeau et la lune un père Noël. Seul l'affichage change :
+   * les valeurs (Grille.SOLEIL, Grille.LUNE), les règles et la logique restent identiques.
+   */
+  function estHabillageNoel(date) {
+    return date.getMonth() === 11 && date.getDate() % 2 === 0;
+  }
+
+  /* Choisi une fois au chargement de la page (voir DOMContentLoaded). */
+  var habillageNoel = false;
+
+  /* Ajoute à « svg » un élément SVG « nom » avec ses attributs. */
+  function ajouterForme(svg, nom, attributs) {
+    var el = document.createElementNS(SVG_NS, nom);
+    for (var cle in attributs) {
+      if (Object.prototype.hasOwnProperty.call(attributs, cle)) el.setAttribute(cle, attributs[cle]);
+    }
+    svg.appendChild(el);
+    return el;
+  }
+
+  /* Cadeau (remplace le soleil) : paquet vert, ruban et nœud dorés. */
+  function dessinerCadeau(svg) {
+    svg.setAttribute("class", "symbole symbole--cadeau");
+    ajouterForme(svg, "path", { "class": "cadeau__noeud", d: "M12 7 C9 2.5 5.5 4.5 8 7 Z M12 7 C15 2.5 18.5 4.5 16 7 Z" });
+    ajouterForme(svg, "rect", { "class": "cadeau__boite", x: "4.5", y: "10.5", width: "15", height: "10", rx: "1" });
+    ajouterForme(svg, "rect", { "class": "cadeau__boite", x: "3.5", y: "7", width: "17", height: "4", rx: "1" });
+    ajouterForme(svg, "rect", { "class": "cadeau__ruban", x: "10.75", y: "7", width: "2.5", height: "13.5" });
+  }
+
+  /* Père Noël (remplace la lune) : visage, barbe blanche, bonnet rouge à pompon. */
+  function dessinerPereNoel(svg) {
+    svg.setAttribute("class", "symbole symbole--pere-noel");
+    ajouterForme(svg, "circle", { "class": "pere-noel__visage", cx: "12", cy: "14", r: "4.5" });
+    ajouterForme(svg, "path", { "class": "pere-noel__blanc", d: "M6.5 13.5 Q6.5 22.5 12 22.5 Q17.5 22.5 17.5 13.5 Q15 17 12 17 Q9 17 6.5 13.5 Z" });
+    ajouterForme(svg, "path", { "class": "pere-noel__bonnet", d: "M5.5 10 Q8 3 15 2.5 L18.5 10 Z" });
+    ajouterForme(svg, "rect", { "class": "pere-noel__blanc", x: "4.5", y: "9", width: "15", height: "3", rx: "1.5" });
+    ajouterForme(svg, "circle", { "class": "pere-noel__blanc", cx: "15.5", cy: "3", r: "1.8" });
+    ajouterForme(svg, "circle", { "class": "pere-noel__yeux", cx: "10.3", cy: "14", r: "0.8" });
+    ajouterForme(svg, "circle", { "class": "pere-noel__yeux", cx: "13.7", cy: "14", r: "0.8" });
+  }
+
+  /* Dessine un soleil (disque) ou une lune (croissant) en SVG — ou, en habillage de Noël, un cadeau ou un père Noël. */
   function creerSymbole(valeur) {
     var svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
+
+    if (habillageNoel) {
+      if (valeur === Grille.SOLEIL) {
+        dessinerCadeau(svg);
+      } else {
+        dessinerPereNoel(svg);
+      }
+      return svg;
+    }
 
     var forme;
     if (valeur === Grille.SOLEIL) {
@@ -32,8 +84,8 @@
   }
 
   function nomSymbole(valeur) {
-    if (valeur === Grille.SOLEIL) return "soleil";
-    if (valeur === Grille.LUNE) return "lune";
+    if (valeur === Grille.SOLEIL) return habillageNoel ? "cadeau" : "soleil";
+    if (valeur === Grille.LUNE) return habillageNoel ? "père Noël" : "lune";
     return "vide";
   }
 
@@ -549,6 +601,12 @@
     var conteneur = document.getElementById("grille");
     if (!conteneur) return;
     var aujourdhui = new Date();
+
+    /* Habillage de Noël les jours pairs de décembre : symboles et petite note explicative. */
+    habillageNoel = estHabillageNoel(aujourdhui);
+    var noteHabillage = document.getElementById("note-habillage");
+    if (noteHabillage) noteHabillage.hidden = !habillageNoel;
+
     var zoneAnnonce = document.getElementById("annonce-grille");
     var dateEl = document.getElementById("date-grille");
     var victoireEl = document.getElementById("victoire");

@@ -27,6 +27,13 @@
   --couleur-indice: #6b3fa0;        /* violet d'une case remplie par l'indice */
   --couleur-indice-fond: #f1eafa;
   --couleur-voile: rgba(31, 36, 48, 0.06); /* survol d'une case colorée (erreur, indice) */
+  /* Habillage de Noël (jours pairs de décembre) : mêmes couleurs dans les deux thèmes. */
+  --couleur-noel-rouge: #d62828;      /* bonnet du père Noël */
+  --couleur-noel-vert: #1f8a4c;       /* paquet cadeau */
+  --couleur-noel-or: #f5c518;         /* ruban et nœud */
+  --couleur-noel-blanc: #ffffff;      /* barbe, bord du bonnet, pompon */
+  --couleur-noel-peau: #f6c9a8;
+  --couleur-noel-contour: #4a2c1a;    /* contour sombre, visible sur fond clair comme sombre */
 
   /* Espacements et formes */
   --espace-xs: 0.25rem;
@@ -585,6 +592,48 @@ body {
   stroke-linejoin: round;
 }
 
+/* ---------- Habillage de Noël : cadeau (soleil) et père Noël (lune) ---------- */
+
+.symbole--cadeau *,
+.symbole--pere-noel * {
+  stroke: var(--couleur-noel-contour);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.cadeau__boite {
+  fill: var(--couleur-noel-vert);
+}
+
+.cadeau__ruban,
+.cadeau__noeud {
+  fill: var(--couleur-noel-or);
+}
+
+.pere-noel__bonnet {
+  fill: var(--couleur-noel-rouge);
+}
+
+.pere-noel__blanc {
+  fill: var(--couleur-noel-blanc);
+}
+
+.pere-noel__visage {
+  fill: var(--couleur-noel-peau);
+}
+
+.pere-noel__yeux {
+  fill: var(--couleur-noel-contour);
+  stroke: none;
+}
+
+.note-habillage {
+  margin: 0 0 var(--espace-s);
+  text-align: center;
+  color: var(--couleur-texte-doux);
+  font-size: 0.875rem;
+}
+
 /* ---------- Signes « = » et « × » entre les cases ---------- */
 
 /*
@@ -781,7 +830,7 @@ body {
   .carte {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     column-gap: var(--espace-m);
     align-items: start;
     max-width: 60rem;
@@ -793,9 +842,15 @@ body {
     grid-row: 1;
   }
 
+  /* Note de l'habillage de Noël : sous la date (ligne vide quand elle est masquée). */
+  .note-habillage {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
   .grille {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
     /* 6rem : hauteur de l'en-tête et des marges autour de la carte. */
     width: min(var(--largeur-grille-max), max(var(--largeur-grille-min), 100vh - 6rem));
     width: min(var(--largeur-grille-max), max(var(--largeur-grille-min), 100dvh - 6rem));
@@ -805,7 +860,7 @@ body {
 
   .carte__panneau {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 3;
     min-width: 0;
   }
 

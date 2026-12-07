@@ -63,6 +63,12 @@ Une erreur corrigée avant la fin de cette seconde n'est jamais signalée ; si e
 - Le bouton à **icône lune** de l'en-tête bascule entre thème clair et thème sombre à chaque clic. Enfoncé (fond coloré, lune pleine), le thème sombre est actif ; une info-bulle rappelle le thème en cours, et les lecteurs d'écran annoncent « Thème sombre, activé / désactivé ».
 - Le choix n'est pas conservé : actualiser la page revient au thème de l'appareil.
 
+### Version de Noël (jours pairs de décembre)
+
+- Les jours pairs de décembre (2, 4, 6… 30), selon la date de l'appareil, le jeu prend un habillage de Noël : le **soleil devient un cadeau** et la **lune devient un père Noël**. Une petite note sous la date de la grille le rappelle.
+- Seul l'affichage change : les règles, la génération des grilles, « Undo », « Reset », « Hint » et le chronomètre fonctionnent exactement comme d'habitude. Les lecteurs d'écran annoncent « cadeau » et « père Noël » dans les cases.
+- Les autres jours (jours impairs de décembre et autres mois), le jeu garde ses soleils et ses lunes. L'habillage est choisi à l'ouverture de la page.
+
 ### Chronomètre et victoire
 
 - Le **chronomètre** (icône horloge, au centre de l'en-tête, au format m:ss) démarre dès que vous posez votre premier soleil ou votre première lune, et non à l'ouverture de la page. « Undo » et « Reset » ne l'arrêtent pas.

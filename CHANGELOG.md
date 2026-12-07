@@ -1,5 +1,12 @@
 # Changelog
 
+## TKA-20261207-191333 — Afficher l'habillage de Noël les jours pairs de décembre
+
+- `assets/js/main.js` (affichage seul) : `estHabillageNoel(date)` (mois de décembre et jour pair, date locale de l'appareil) est évaluée une fois au chargement. En habillage de Noël, `creerSymbole` dessine en SVG un cadeau à la place du soleil et un père Noël à la place de la lune, et `nomSymbole` renvoie « cadeau » / « père Noël » (libellés accessibles et annonces). Les valeurs `Grille.SOLEIL` / `Grille.LUNE`, les règles et toute la logique de `grille.js`, `solveur.js` et `chrono.js` sont inchangées.
+- `index.html` : note `#note-habillage` sous la date de la grille (« Version de Noël : le cadeau remplace le soleil, le père Noël remplace la lune… »), masquée hors habillage de Noël.
+- `assets/css/style.css` : variables `--couleur-noel-*` et styles `.symbole--cadeau`, `.symbole--pere-noel` (contour sombre lisible en thème clair comme sombre) ; style `.note-habillage`, placée sous la date dans la disposition « téléphone en paysage ».
+- Mise à jour du `README.md`.
+
 ## TKA-20261207-185933 — Basculer entre thème clair et thème sombre
 
 - `assets/js/theme.js` (nouveau, chargé dans le `<head>` en script classique) : applique dès le chargement le thème du système (`prefers-color-scheme`) via l'attribut `data-theme="clair" | "sombre"` de `<html>`, puis branche le bouton de thème qui bascule entre les deux à chaque clic. Le choix n'est pas conservé entre deux visites.
