@@ -30,7 +30,7 @@ Pour remplir la grille, cliquez (ou touchez sur mobile) une case blanche : elle 
 Au clavier, Tab pour aller d'une case à l'autre, Entrée ou Espace pour changer son contenu.
 Les cases de départ ne peuvent pas être modifiées.
 
-En haut de l'écran, l'**en-tête** regroupe : la flèche de retour (page précédente du navigateur) et le titre « Tango » à gauche, le chronomètre au centre, puis **« Reset »**, **« ? »** (déplie le panneau « How to play ») et **« Settings »** (réglages pas encore disponibles : un message l'indique) à droite. Tout tient sur une ligne dès 360 px de large.
+En haut de l'écran, l'**en-tête** regroupe : la flèche de retour (page précédente du navigateur) et le titre « Tango » à gauche, le chronomètre au centre, puis **« Reset »**, **« ? »** (déplie le panneau « How to play »), le **bouton de thème** (icône lune) et **« Settings »** (réglages pas encore disponibles : un message l'indique) à droite. Tout tient sur une ligne dès 360 px de large.
 
 Sous la grille, deux boutons arrondis « Undo » et « Hint » ; « Reset » est dans l'en-tête :
 - **« Undo »** annule le dernier coup (la case retrouve son contenu précédent) ; cliquez plusieurs fois pour annuler les coups un par un, du plus récent au plus ancien ;
@@ -57,6 +57,12 @@ Une erreur corrigée avant la fin de cette seconde n'est jamais signalée ; si e
 - Chaque case offre une zone à toucher d'au moins 40 × 40 px.
 - Téléphone tourné en **mode paysage** : la grille, toujours carrée, se place à gauche et s'ajuste à la hauteur de l'écran ; les boutons, les messages et les règles passent à sa droite.
 
+### Thème clair et thème sombre
+
+- À l'ouverture, le jeu suit le thème de l'appareil (clair ou sombre).
+- Le bouton à **icône lune** de l'en-tête bascule entre thème clair et thème sombre à chaque clic. Enfoncé (fond coloré, lune pleine), le thème sombre est actif ; une info-bulle rappelle le thème en cours, et les lecteurs d'écran annoncent « Thème sombre, activé / désactivé ».
+- Le choix n'est pas conservé : actualiser la page revient au thème de l'appareil.
+
 ### Chronomètre et victoire
 
 - Le **chronomètre** (icône horloge, au centre de l'en-tête, au format m:ss) démarre dès que vous posez votre premier soleil ou votre première lune, et non à l'ouverture de la page. « Undo » et « Reset » ne l'arrêtent pas.
@@ -75,5 +81,6 @@ Une erreur corrigée avant la fin de cette seconde n'est jamais signalée ; si e
 - `assets/js/solveur.js` : solveur (résolution logique pas à pas avec la règle qui justifie chaque case, et comptage exhaustif des solutions).
 - `assets/js/grille.js` : logique (génération de la grille du jour à partir d'une graine tirée de la date, comparaison avec la grille de la veille, garantie d'unicité et de résolution logique, état de la partie, changement d'une case, historique des coups pour « Undo » et « Reset », recherche des règles non respectées, indice pour « Hint », détection de la grille résolue, grilles bonus pour « Rejouer », grilles aléatoires).
 - `assets/js/chrono.js` : logique du chronomètre (démarrage, arrêt, temps écoulé, format m:ss).
+- `assets/js/theme.js` : thème clair / sombre (thème du système au chargement, bouton de bascule de l'en-tête).
 - `assets/js/main.js` : affichage de la grille, du chronomètre et du message de félicitations, saisie du joueur.
 - `assets/css/style.css` : styles.

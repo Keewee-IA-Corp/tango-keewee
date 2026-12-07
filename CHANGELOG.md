@@ -1,5 +1,12 @@
 # Changelog
 
+## TKA-20261207-185933 — Basculer entre thème clair et thème sombre
+
+- `assets/js/theme.js` (nouveau, chargé dans le `<head>` en script classique) : applique dès le chargement le thème du système (`prefers-color-scheme`) via l'attribut `data-theme="clair" | "sombre"` de `<html>`, puis branche le bouton de thème qui bascule entre les deux à chaque clic. Le choix n'est pas conservé entre deux visites.
+- `index.html` : bouton à icône lune `#bouton-theme` dans l'en-tête, entre « ? » et « Settings ». Nom accessible fixe « Thème sombre » et état porté par `aria-pressed` (`true` = thème sombre), annoncé par les lecteurs d'écran ; info-bulle indiquant le thème actif.
+- `assets/css/style.css` : bloc `:root[data-theme="sombre"]` qui redéfinit toutes les variables de couleur (fond, cases, soleil, lune, signes, erreurs, indice, félicitations, focus) avec des contrastes suffisants, et `color-scheme` clair/sombre ; nouvelle variable `--couleur-voile` (survol des cases colorées) à la place d'une valeur en dur. Bouton de thème enfoncé : fond coloré et lune pleine. Boutons à icône un peu plus étroits sur mobile (`--largeur-bouton-icone`, `--largeur-bouton-retour`) pour que l'en-tête tienne toujours sur une ligne à 360 px.
+- Mise à jour du `README.md`.
+
 ## TKA-20261126-230511-13 — Adapter le jeu au mobile
 
 - `index.html` : les éléments sous la grille (félicitations, boutons, messages, consigne, panneau « How to play ») sont regroupés dans un bloc `.carte__panneau`, sans changement d'`id` ni de comportement.

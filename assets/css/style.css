@@ -26,6 +26,7 @@
   --couleur-texte-inverse: #ffffff; /* texte sur un bouton coloré */
   --couleur-indice: #6b3fa0;        /* violet d'une case remplie par l'indice */
   --couleur-indice-fond: #f1eafa;
+  --couleur-voile: rgba(31, 36, 48, 0.06); /* survol d'une case colorée (erreur, indice) */
 
   /* Espacements et formes */
   --espace-xs: 0.25rem;
@@ -51,7 +52,45 @@
   --taille-titre: 1.25rem;
   --taille-texte-entete: 0.8125rem;
   --taille-bouton-entete: 2.25rem;
+  --largeur-bouton-icone: 2rem;     /* « ? » et thème : un peu plus étroits sur mobile */
+  --largeur-bouton-retour: 1.75rem; /* flèche de retour, sans cadre */
   --rayon-pilule: 999px;            /* bouton aux bouts entièrement arrondis */
+
+  color-scheme: light;
+}
+
+/*
+ * Thème sombre (bouton de l'en-tête, assets/js/theme.js) : seules les couleurs changent.
+ * Contrastes vérifiés sur fond de case (#262b36) et de case de départ (#3a404d) :
+ * texte ≥ 7:1, soleil ≈ 5:1, lune ≈ 3,3:1 au minimum, rouge d'erreur ≈ 4,5:1.
+ */
+:root[data-theme="sombre"] {
+  --couleur-fond: #14171f;
+  --couleur-carte: #1e222b;
+  --couleur-texte: #e8eaf0;
+  --couleur-texte-doux: #b3b9c6;
+  --couleur-case: #262b36;
+  --couleur-case-depart: #3a404d;
+  --couleur-bordure-case: #6b7383;  /* ≈ 3:1 sur le fond de la carte */
+  --couleur-soleil: #f5a623;
+  --couleur-soleil-contour: #ffd88a;
+  --couleur-lune: #5b93f0;
+  --couleur-lune-contour: #b9d2ff;
+  --couleur-signe: #e8eaf0;
+  --couleur-case-survol: #313744;
+  --couleur-focus: #7fb0ff;
+  --couleur-erreur: #ff7070;
+  --couleur-erreur-fond: #4d2026;
+  --couleur-exces-fond: #3a2328;
+  --couleur-succes: #74d491;
+  --couleur-succes-fond: #1a3324;
+  --couleur-texte-inverse: #14171f; /* texte foncé sur bouton clair */
+  --couleur-indice: #c9a6f5;
+  --couleur-indice-fond: #2f2540;
+  --couleur-voile: rgba(255, 255, 255, 0.08);
+  --ombre-carte: 0 2px 10px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
 }
 
 *,
@@ -92,7 +131,7 @@ body {
 /* ---------- En-tête et pied ---------- */
 
 /*
- * Barre d'en-tête : [← Tango] [chronomètre] [Reset ? Settings].
+ * Barre d'en-tête : [← Tango] [chronomètre] [Reset ? thème Settings].
  * Sur mobile, les trois blocs se partagent la largeur (flex, sans retour à la ligne) ;
  * sur grand écran, une grille 1fr / auto / 1fr centre exactement le chronomètre.
  */
@@ -149,15 +188,33 @@ body {
   touch-action: manipulation;
 }
 
-/* Flèche de retour et « ? » : boutons carrés. */
+/* Flèche de retour, « ? » et thème : boutons à icône (carrés sur grand écran). */
 .entete__bouton--icone {
-  width: var(--taille-bouton-entete);
+  width: var(--largeur-bouton-icone);
+  min-width: var(--largeur-bouton-icone);
   padding: 0;
 }
 
 /* La flèche de retour n'a pas de cadre, comme une icône de navigation. */
 .entete__bouton--sans-cadre {
+  width: var(--largeur-bouton-retour);
+  min-width: var(--largeur-bouton-retour);
   border-color: transparent;
+}
+
+/* Bouton de thème enfoncé (thème sombre actif) : lune pleine sur fond coloré. */
+.entete__bouton--theme[aria-pressed="true"] {
+  background: var(--couleur-focus);
+  border-color: var(--couleur-focus);
+  color: var(--couleur-texte-inverse);
+}
+
+.entete__bouton--theme[aria-pressed="true"]:hover {
+  background: var(--couleur-lune-contour);
+}
+
+.entete__bouton--theme[aria-pressed="true"] .entete__icone {
+  fill: currentColor;
 }
 
 .entete__bouton:hover {
@@ -372,7 +429,7 @@ body {
 
 .case--indice .case__bouton:hover,
 .case--indice-erreur .case__bouton:hover {
-  background: rgba(31, 36, 48, 0.06);
+  background: var(--couleur-voile);
 }
 
 /* Résultat du bouton « Hint », sous les boutons. */
@@ -418,7 +475,7 @@ body {
 /* Survol d'une case signalée : voile léger, pour que le rouge reste visible (y compris après un tap sur mobile). */
 .case--exces .case__bouton:hover,
 .case--erreur .case__bouton:hover {
-  background: rgba(31, 36, 48, 0.06);
+  background: var(--couleur-voile);
 }
 
 /* Grille résolue : les cases ne se modifient plus. */
@@ -667,6 +724,8 @@ body {
     --taille-titre: 1.75rem;
     --taille-texte-entete: 0.9375rem;
     --taille-bouton-entete: 2.75rem;
+    --largeur-bouton-icone: 2.75rem;
+    --largeur-bouton-retour: 2.75rem;
   }
 
   .entete {

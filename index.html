@@ -6,9 +6,11 @@
   <title>Tango – Soleils et lunes</title>
   <meta name="description" content="Tango : remplissez la grille 6×6 avec des soleils et des lunes.">
   <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Thème clair / sombre : chargé ici pour appliquer le thème du système avant l'affichage. -->
+  <script src="assets/js/theme.js"></script>
 </head>
 <body>
-  <!-- En-tête : retour et titre à gauche, chronomètre au centre, Reset / ? / Settings à droite. -->
+  <!-- En-tête : retour et titre à gauche, chronomètre au centre, Reset / ? / thème / Settings à droite. -->
   <header class="entete">
     <div class="entete__barre">
       <div class="entete__gauche">
@@ -31,6 +33,12 @@
       <div class="entete__droite">
         <button type="button" id="bouton-reinitialiser" class="entete__bouton">Reset</button>
         <button type="button" id="bouton-aide" class="entete__bouton entete__bouton--icone" aria-label="Aide : comment jouer" aria-controls="regles">?</button>
+        <!-- Bascule thème clair / sombre (assets/js/theme.js) : enfoncé (aria-pressed="true") = thème sombre. -->
+        <button type="button" id="bouton-theme" class="entete__bouton entete__bouton--icone entete__bouton--theme" aria-label="Thème sombre" aria-pressed="false" title="Thème clair activé (cliquer pour le thème sombre)">
+          <svg class="entete__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+          </svg>
+        </button>
         <button type="button" id="bouton-reglages" class="entete__bouton">Settings</button>
       </div>
     </div>
