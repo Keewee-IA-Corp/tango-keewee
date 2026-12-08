@@ -1,5 +1,10 @@
 # Changelog
 
+## TKA-20261207-185933-2 — Choisir le thème du système par défaut
+
+- `assets/js/theme.js` : le thème du système (`prefers-color-scheme`) reste appliqué dès le chargement, avant l'affichage. Nouveau : le jeu écoute les changements de mode du système (`matchMedia(...).addEventListener("change")`, avec repli `addListener` pour les anciens Safari) et suit le système tant que le joueur n'a pas cliqué sur le bouton de thème. Dès le premier clic, l'indicateur `choixDuJoueur` fait primer le choix du bouton jusqu'à la fin de la visite (non sauvegardé, hors périmètre). L'état du bouton (`aria-pressed`, info-bulle) est mis à jour à chaque changement.
+- Mise à jour du `README.md`.
+
 ## TKA-20261207-191333-2 — Remplacer soleil et lune par père Noël et cadeau dans tous les textes de l'interface
 
 - `index.html` : les mots « soleil » / « lune » de la consigne sous la grille, du panneau « How to play » et du titre de la page sont balisés avec un attribut `data-noel` qui porte leur version de Noël (« cadeau », « un père Noël », « cadeaux », « pères Noël »…, accords compris).

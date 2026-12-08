@@ -59,7 +59,8 @@ Une erreur corrigée avant la fin de cette seconde n'est jamais signalée ; si e
 
 ### Thème clair et thème sombre
 
-- À l'ouverture, le jeu suit le thème de l'appareil (clair ou sombre).
+- À l'ouverture, le jeu suit le thème de l'appareil (clair ou sombre), sans aucun réglage. Si l'appareil change de mode pendant la partie, le jeu suit, tant que le bouton de thème n'a pas été utilisé.
+- Après un clic sur le bouton de thème, ce choix reste en vigueur pendant toute la visite, même si le mode de l'appareil change.
 - Le bouton à **icône lune** de l'en-tête bascule entre thème clair et thème sombre à chaque clic. Enfoncé (fond coloré, lune pleine), le thème sombre est actif ; une info-bulle rappelle le thème en cours, et les lecteurs d'écran annoncent « Thème sombre, activé / désactivé ».
 - Le choix n'est pas conservé : actualiser la page revient au thème de l'appareil.
 
@@ -88,6 +89,6 @@ Une erreur corrigée avant la fin de cette seconde n'est jamais signalée ; si e
 - `assets/js/solveur.js` : solveur (résolution logique pas à pas avec la règle qui justifie chaque case, et comptage exhaustif des solutions).
 - `assets/js/grille.js` : logique (génération de la grille du jour à partir d'une graine tirée de la date, comparaison avec la grille de la veille, garantie d'unicité et de résolution logique, état de la partie, changement d'une case, historique des coups pour « Undo » et « Reset », recherche des règles non respectées, indice pour « Hint », détection de la grille résolue, grilles bonus pour « Rejouer », grilles aléatoires).
 - `assets/js/chrono.js` : logique du chronomètre (démarrage, arrêt, temps écoulé, format m:ss).
-- `assets/js/theme.js` : thème clair / sombre (thème du système au chargement, bouton de bascule de l'en-tête).
+- `assets/js/theme.js` : thème clair / sombre (thème du système au chargement et suivi de ses changements tant que le joueur n'a pas choisi, bouton de bascule de l'en-tête).
 - `assets/js/main.js` : affichage de la grille, du chronomètre et du message de félicitations, saisie du joueur.
 - `assets/css/style.css` : styles.
