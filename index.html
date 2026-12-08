@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tango – Soleils et lunes</title>
+  <title data-noel="Tango – Cadeaux et pères Noël">Tango – Soleils et lunes</title>
   <meta name="description" content="Tango : remplissez la grille 6×6 avec des soleils et des lunes.">
   <link rel="stylesheet" href="assets/css/style.css">
   <!-- Thème clair / sombre : chargé ici pour appliquer le thème du système avant l'affichage. -->
@@ -75,16 +75,17 @@
       </div>
       <!-- Résultat du bouton « Hint », affiché par assets/js/main.js (annoncé aussi dans la zone aria-live ci-dessous). -->
       <p id="message-indice" class="message-indice" hidden></p>
-      <p class="consigne">Touchez une case vide : soleil, puis lune, puis de nouveau vide. Les règles non respectées s'affichent en rouge. « Undo » annule le dernier coup, « Reset » (en haut) vide la grille, « Hint » signale une case erronée ou remplit une case qui se déduit. Le chronomètre démarre à votre premier coup. « Nouvelle grille aléatoire » lance une autre grille quand vous voulez.</p>
+      <!-- Textes de l'habillage de Noël : chaque élément [data-noel] reçoit son texte « data-noel » les jours pairs de décembre (assets/js/main.js). -->
+      <p class="consigne">Touchez une case vide : <span data-noel="cadeau">soleil</span>, puis <span data-noel="père Noël">lune</span>, puis de nouveau vide. Les règles non respectées s'affichent en rouge. « Undo » annule le dernier coup, « Reset » (en haut) vide la grille, « Hint » signale une case erronée ou remplit une case qui se déduit. Le chronomètre démarre à votre premier coup. « Nouvelle grille aléatoire » lance une autre grille quand vous voulez.</p>
       <p id="annonce-grille" class="visuellement-cache" aria-live="polite"></p>
 
       <!-- Panneau des règles : <details> se déplie et se replie au clic, au toucher ou au clavier (Entrée/Espace), sans JavaScript. -->
       <details id="regles" class="regles">
         <summary class="regles__titre">How to play</summary>
         <div class="regles__contenu">
-          <p>Remplissez chaque case avec un soleil ou une lune en respectant ces règles :</p>
+          <p>Remplissez chaque case avec <span data-noel="un cadeau">un soleil</span> ou <span data-noel="un père Noël">une lune</span> en respectant ces règles :</p>
           <ul class="regles__liste">
-            <li>chaque ligne et chaque colonne contient <strong>trois soleils et trois lunes</strong> ;</li>
+            <li>chaque ligne et chaque colonne contient <strong>trois <span data-noel="cadeaux">soleils</span> et trois <span data-noel="pères Noël">lunes</span></strong> ;</li>
             <li><strong>pas plus de deux</strong> symboles identiques côte à côte, horizontalement ou verticalement ;</li>
             <li>deux cases séparées par un signe <span class="regles__signe" aria-hidden="true">=</span><span class="visuellement-cache">« égal »</span> portent <strong>le même symbole</strong> ;</li>
             <li>deux cases séparées par un signe <span class="regles__signe" aria-hidden="true">×</span><span class="visuellement-cache">« opposé »</span> portent <strong>des symboles différents</strong>.</li>

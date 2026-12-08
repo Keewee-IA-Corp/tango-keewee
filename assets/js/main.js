@@ -83,6 +83,18 @@
     return svg;
   }
 
+  /*
+   * Habillage de Noël des textes de la page : chaque élément porteur de « data-noel »
+   * (consigne, panneau « How to play », titre de la page) reçoit ce texte à la place
+   * du sien (soleil → cadeau, lune → père Noël). Hors habillage, rien ne change.
+   */
+  function appliquerTextesNoel(racine) {
+    var elements = racine.querySelectorAll("[data-noel]");
+    for (var i = 0; i < elements.length; i++) {
+      elements[i].textContent = elements[i].getAttribute("data-noel");
+    }
+  }
+
   function nomSymbole(valeur) {
     if (valeur === Grille.SOLEIL) return habillageNoel ? "cadeau" : "soleil";
     if (valeur === Grille.LUNE) return habillageNoel ? "père Noël" : "lune";
@@ -282,7 +294,9 @@
     var morceaux = [];
     if (triplet && violations.nbTriplets > 0) morceaux.push("trois symboles identiques côte à côte");
     if (contientVrai(visibles.lignes) || contientVrai(visibles.colonnes)) {
-      morceaux.push("plus de trois soleils ou de trois lunes dans une ligne ou une colonne");
+      morceaux.push(habillageNoel
+        ? "plus de trois cadeaux ou de trois pères Noël dans une ligne ou une colonne"
+        : "plus de trois soleils ou de trois lunes dans une ligne ou une colonne");
     }
     if (contientVrai(visibles.signes)) morceaux.push("signe égal ou opposé non respecté");
     if (morceaux.length === 0) return "";
@@ -606,6 +620,7 @@
     habillageNoel = estHabillageNoel(aujourdhui);
     var noteHabillage = document.getElementById("note-habillage");
     if (noteHabillage) noteHabillage.hidden = !habillageNoel;
+    if (habillageNoel) appliquerTextesNoel(document);
 
     var zoneAnnonce = document.getElementById("annonce-grille");
     var dateEl = document.getElementById("date-grille");

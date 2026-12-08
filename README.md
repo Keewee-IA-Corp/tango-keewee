@@ -67,6 +67,7 @@ Une erreur corrigée avant la fin de cette seconde n'est jamais signalée ; si e
 
 - Les jours pairs de décembre (2, 4, 6… 30), selon la date de l'appareil, le jeu prend un habillage de Noël : le **soleil devient un cadeau** et la **lune devient un père Noël**. Une petite note sous la date de la grille le rappelle.
 - Seul l'affichage change : les règles, la génération des grilles, « Undo », « Reset », « Hint » et le chronomètre fonctionnent exactement comme d'habitude. Les lecteurs d'écran annoncent « cadeau » et « père Noël » dans les cases.
+- Tous les textes de l'interface suivent l'habillage : consigne sous la grille, panneau « How to play », messages d'aide et annonces des règles non respectées parlent de « cadeau » et de « père Noël » (ainsi que le titre de l'onglet). Les libellés anglais des boutons (Undo, Reset, Hint) ne changent pas.
 - Les autres jours (jours impairs de décembre et autres mois), le jeu garde ses soleils et ses lunes. L'habillage est choisi à l'ouverture de la page.
 
 ### Chronomètre et victoire

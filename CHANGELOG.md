@@ -1,5 +1,11 @@
 # Changelog
 
+## TKA-20261207-191333-2 — Remplacer soleil et lune par père Noël et cadeau dans tous les textes de l'interface
+
+- `index.html` : les mots « soleil » / « lune » de la consigne sous la grille, du panneau « How to play » et du titre de la page sont balisés avec un attribut `data-noel` qui porte leur version de Noël (« cadeau », « un père Noël », « cadeaux », « pères Noël »…, accords compris).
+- `assets/js/main.js` (affichage seul) : `appliquerTextesNoel` remplace, en habillage de Noël uniquement, le texte de chaque élément `[data-noel]` ; l'annonce `aria-live` des violations de ligne ou de colonne devient « plus de trois cadeaux ou de trois pères Noël… ». Les libellés des cases et les messages de coup, « Undo » et « Hint » utilisaient déjà `nomSymbole`. Hors habillage de Noël, tous les textes restent identiques.
+- Mise à jour du `README.md`.
+
 ## TKA-20261207-191333 — Afficher l'habillage de Noël les jours pairs de décembre
 
 - `assets/js/main.js` (affichage seul) : `estHabillageNoel(date)` (mois de décembre et jour pair, date locale de l'appareil) est évaluée une fois au chargement. En habillage de Noël, `creerSymbole` dessine en SVG un cadeau à la place du soleil et un père Noël à la place de la lune, et `nomSymbole` renvoie « cadeau » / « père Noël » (libellés accessibles et annonces). Les valeurs `Grille.SOLEIL` / `Grille.LUNE`, les règles et toute la logique de `grille.js`, `solveur.js` et `chrono.js` sont inchangées.
